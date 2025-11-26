@@ -1,0 +1,119 @@
+mvn -version
+
+
+
+Maven Project:
+
+mkdir MyMavenProject
+cd MyMavenProject
+
+for creating files:
+mkdir -p src/main/java/com/example
+mkdir -p src/test/java/com/example
+
+create pom.xml: touch pom.xml
+create App.java : touch src/main/java/com/example/App.java
+create AppTest.java: touch src/test/java/com/example/AppTest.java
+
+Go to vs code and open MyMavenProject folder and then edit it
+App.java:
+package com.example;
+
+public class App {
+    public static void main(String[] args) {
+        System.out.println("Hello Maven Project!");
+    }
+}
+
+
+AppTest.java:
+package com.example;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+class AppTest {
+
+    @Test
+    void testAddition() {
+        assertEquals(4, 2 + 2);
+    }
+}
+
+
+pom.xml:
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.example</groupId>
+    <artifactId>MyMavenProject</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <packaging>jar</packaging>
+
+    <properties>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>5.9.3</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.10.1</version>
+                <configuration>
+                    <source>${maven.compiler.source}</source>
+                    <target>${maven.compiler.target}</target>
+                </configuration>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.1.2</version>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>3.3.0</version>
+                <configuration>
+                    <archive>
+                        <manifest>
+                            <mainClass>com.example.App</mainClass>
+                        </manifest>
+                    </archive>
+                </configuration>
+            </plugin>
+
+        </plugins>
+    </build>
+
+</project>
+
+
+
+Go to bash:
+1)  cd /c/Users/Anisha/MyMavenProject (your folder path) , pwd , ls
+2) mvn clean compile
+3) mvn test
+4) mvn exec:java -Dexec.mainClass="com.example.App"
+5) mvn package
+6) java -jar target/MyMavenProject-1.0-SNAPSHOT.jar
+
+
+
